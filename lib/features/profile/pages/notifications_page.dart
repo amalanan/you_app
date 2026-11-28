@@ -93,28 +93,6 @@ class _NotificationsPageState extends State<NotificationsPage> {
             ),
             Divider(height: 1, color: context.borderColor),
           ],
-          // const SizedBox(height: 24),
-          //
-          // OutlinedButton.icon(
-          //   onPressed: () async {
-          //     final success = await NotificationService.instance
-          //         .showTestNotification();
-          //
-          //     if (!mounted) return;
-          //
-          //     ScaffoldMessenger.of(context).showSnackBar(
-          //       SnackBar(
-          //         content: Text(
-          //           success
-          //               ? 'Test notification sent!'
-          //               : 'Notification permission denied.',
-          //         ),
-          //       ),
-          //     );
-          //   },
-          //   icon: const Icon(Icons.notifications_active_outlined),
-          //   label: const Text('Test Notification'),
-          // ),
         ],
       ),
     );

@@ -277,17 +277,13 @@ class SituationOutcomePage extends StatefulWidget {
   final SituationFlowController flow;
 
   @override
-  State<SituationOutcomePage> createState() =>
-      _SituationOutcomePageState();
+  State<SituationOutcomePage> createState() => _SituationOutcomePageState();
 }
 
-class _SituationOutcomePageState
-    extends State<SituationOutcomePage> {
-  late final _afterwards =
-  TextEditingController(text: widget.flow.afterwards);
+class _SituationOutcomePageState extends State<SituationOutcomePage> {
+  late final _afterwards = TextEditingController(text: widget.flow.afterwards);
 
-  late final _lesson =
-  TextEditingController(text: widget.flow.lesson);
+  late final _lesson = TextEditingController(text: widget.flow.lesson);
 
   bool _saving = false;
 
@@ -308,24 +304,16 @@ class _SituationOutcomePageState
     setState(() => _saving = false);
 
     if (ok) {
-      context.push(
-        AppRoutes.situationSaved,
-        extra: widget.flow,
-      );
+      context.push(AppRoutes.situationSaved, extra: widget.flow);
     } else {
-      context.showSnack(
-        widget.flow.error ?? AppStrings.unknownError,
-      );
+      context.showSnack(widget.flow.error ?? AppStrings.unknownError);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final flow = widget.flow;
-    final label =
-    context.text.bodyLarge?.copyWith(
-      fontWeight: FontWeight.w600,
-    );
+    final label = context.text.bodyLarge?.copyWith(fontWeight: FontWeight.w600);
 
     return FlowScaffold(
       button: AppButton(
@@ -336,10 +324,7 @@ class _SituationOutcomePageState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            AppStrings.whatHappenedAfterward,
-            style: label,
-          ),
+          Text(AppStrings.whatHappenedAfterward, style: label),
           const SizedBox(height: AppSizes.sm),
           AppTextField(
             controller: _afterwards,
@@ -350,10 +335,7 @@ class _SituationOutcomePageState
             onChanged: flow.setAfterwards,
           ),
           const SizedBox(height: AppSizes.lg),
-          Text(
-            AppStrings.whatDidYouLearn,
-            style: label,
-          ),
+          Text(AppStrings.whatDidYouLearn, style: label),
           const SizedBox(height: AppSizes.sm),
           AppTextField(
             controller: _lesson,
